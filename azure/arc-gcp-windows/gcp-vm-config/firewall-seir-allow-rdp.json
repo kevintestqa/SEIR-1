@@ -1,0 +1,29 @@
+{
+  "allowed": [
+    {
+      "IPProtocol": "tcp",
+      "ports": [
+        "3389"
+      ]
+    }
+  ],
+  "creationTimestamp": "2026-11-07T13:27:18.405-08:00",
+  "description": "DEMO: RDP open to any source for seir-rdp tagged VMs",
+  "direction": "INGRESS",
+  "disabled": false,
+  "id": "824466344685742425",
+  "kind": "compute#firewall",
+  "logConfig": {
+    "enable": false
+  },
+  "name": "seir-allow-rdp",
+  "network": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/global/networks/default",
+  "priority": 1000,
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/global/firewalls/seir-allow-rdp",
+  "sourceRanges": [
+    "<YOUR_PUBLIC_IP>/32"
+  ],
+  "targetTags": [
+    "seir-rdp"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "canIpForward": false,
+  "cpuPlatform": "Unknown CPU Platform",
+  "creationTimestamp": "2026-11-07T13:25:45.350-08:00",
+  "deletionProtection": false,
+  "disks": [
+    {
+      "architecture": "X86_64",
+      "autoDelete": true,
+      "boot": true,
+      "deviceName": "persistent-disk-0",
+      "diskSizeGb": "50",
+      "guestOsFeatures": [
+        {
+          "type": "MULTI_IP_SUBNET"
+        },
+        {
+          "type": "UEFI_COMPATIBLE"
+        },
+        {
+          "type": "VIRTIO_SCSI_MULTIQUEUE"
+        },
+        {
+          "type": "GVNIC"
+        },
+        {
+          "type": "WINDOWS"
+        }
+      ],
+      "index": 0,
+      "interface": "SCSI",
+      "kind": "compute#attachedDisk",
+      "licenses": [
+        "https://www.googleapis.com/compute/v1/projects/windows-cloud/global/licenses/windows-server-2025-dc"
+      ],
+      "mode": "READ_WRITE",
+      "source": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/zones/us-central1-a/disks/seir-crosscloud-01",
+      "type": "PERSISTENT"
+    }
+  ],
+  "fingerprint": "dmIZjo16iog=",
+  "id": "6847020098755111350",
+  "kind": "compute#instance",
+  "labelFingerprint": "42WmSpB8rSM=",
+  "lastStartTimestamp": "2026-11-21T14:07:58.962-08:00",
+  "lastStopTimestamp": "2026-11-21T15:54:38.435-08:00",
+  "machineType": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/zones/us-central1-a/machineTypes/e2-standard-2",
+  "metadata": {
+    "fingerprint": "6na_ayGUk5w=",
+    "items": [],
+    "kind": "compute#metadata"
+  },
+  "name": "seir-crosscloud-01",
+  "networkInterfaces": [
+    {
+      "accessConfigs": [
+        {
+          "kind": "compute#accessConfig",
+          "name": "external-nat",
+          "networkTier": "PREMIUM",
+          "type": "ONE_TO_ONE_NAT"
+        }
+      ],
+      "fingerprint": "xdsfFtWHq5M=",
+      "kind": "compute#networkInterface",
+      "name": "nic0",
+      "network": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/global/networks/default",
+      "networkIP": "10.128.0.50",
+      "stackType": "IPV4_ONLY",
+      "subnetwork": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/regions/us-central1/subnetworks/default"
+    }
+  ],
+  "resourceStatus": {
+    "effectiveInstanceMetadata": {
+      "vmDnsSettingMetadataValue": "ZonalOnly"
+    }
+  },
+  "satisfiesPzi": true,
+  "scheduling": {
+    "automaticRestart": true,
+    "onHostMaintenance": "MIGRATE",
+    "preemptible": false,
+    "provisioningModel": "STANDARD"
+  },
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/zones/us-central1-a/instances/seir-crosscloud-01",
+  "serviceAccounts": [
+    {
+      "email": "331743959028-compute@developer.gserviceaccount.com",
+      "scopes": [
+        "https://www.googleapis.com/auth/devstorage.read_only",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/monitoring.write",
+        "https://www.googleapis.com/auth/pubsub",
+        "https://www.googleapis.com/auth/service.management.readonly",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/trace.append"
+      ]
+    }
+  ],
+  "shieldedInstanceConfig": {
+    "enableIntegrityMonitoring": true,
+    "enableSecureBoot": false,
+    "enableVtpm": true
+  },
+  "shieldedInstanceIntegrityPolicy": {
+    "updateAutoLearnPolicy": true
+  },
+  "startRestricted": false,
+  "status": "TERMINATED",
+  "tags": {
+    "fingerprint": "gkVvcEFlJkU=",
+    "items": [
+      "seir-rdp"
+    ]
+  },
+  "zone": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/zones/us-central1-a"
+}

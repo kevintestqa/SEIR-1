@@ -1,0 +1,45 @@
+{
+  "architecture": "X86_64",
+  "creationTimestamp": "2026-11-07T13:25:45.360-08:00",
+  "enableConfidentialCompute": false,
+  "guestOsFeatures": [
+    {
+      "type": "MULTI_IP_SUBNET"
+    },
+    {
+      "type": "UEFI_COMPATIBLE"
+    },
+    {
+      "type": "VIRTIO_SCSI_MULTIQUEUE"
+    },
+    {
+      "type": "GVNIC"
+    },
+    {
+      "type": "WINDOWS"
+    }
+  ],
+  "id": "7988058571315227062",
+  "kind": "compute#disk",
+  "labelFingerprint": "42WmSpB8rSM=",
+  "lastAttachTimestamp": "2026-11-07T13:25:47.086-08:00",
+  "licenseCodes": [
+    "7142647615590922601"
+  ],
+  "licenses": [
+    "https://www.googleapis.com/compute/v1/projects/windows-cloud/global/licenses/windows-server-2025-dc"
+  ],
+  "name": "seir-crosscloud-01",
+  "physicalBlockSizeBytes": "4096",
+  "satisfiesPzi": true,
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/zones/us-central1-a/disks/seir-crosscloud-01",
+  "sizeGb": "50",
+  "sourceImage": "https://www.googleapis.com/compute/v1/projects/windows-cloud/global/images/windows-server-2025-dc-v20261026",
+  "sourceImageId": "6915107760035204056",
+  "status": "READY",
+  "type": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/zones/us-central1-a/diskTypes/pd-balanced",
+  "users": [
+    "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/zones/us-central1-a/instances/seir-crosscloud-01"
+  ],
+  "zone": "https://www.googleapis.com/compute/v1/projects/theowaf-class7-5-kevinwillocks/zones/us-central1-a"
+}
