@@ -1,0 +1,24 @@
+{
+  "gate": "09 - BalericaBank-Operator permission set",
+  "date": "2026-11-28",
+  "permission_set": {
+    "name": "BalericaBank-Operator",
+    "arn": "arn:aws:sso:::permissionSet/ssoins-7223e73cd6c754d8/ps-904a434dfae0c81f",
+    "description": "Operational access to tagged Balerica Bank SEIR resources",
+    "session_duration": "PT1H",
+    "inline_policy": "balerica_operator_policy.json (Sids AllowEC2Discovery, OperateBalericaBankInstances)",
+    "managed_policies": "none"
+  },
+  "assignment": {
+    "account": "461593447802 (org management account - only account in org)",
+    "principal": "GROUP AWS_Balerica_Operators 74f864f8-9071-70c1-5567-610970836f87",
+    "status": "SUCCEEDED", "request_id": "16721245-5a71-476d-8395-2c73f08f541d"
+  },
+  "provisioned_role": "/aws-reserved/sso.amazonaws.com/AWSReservedSSO_BalericaBank-Operator_e2976a5988b7488b (do not edit directly)",
+  "iam_policy_simulation": {
+    "BALBANK-APP01 (Project=BalericaBank,Environment=SEIR)": {"Start": "allowed", "Stop": "allowed", "Reboot": "allowed", "Terminate": "implicitDeny", "CreateTags": "implicitDeny", "DeleteTags": "implicitDeny"},
+    "NOT-BALERICA-TEST01 (Project=OtherProject)": {"Start": "implicitDeny", "Stop": "implicitDeny", "Reboot": "implicitDeny"},
+    "Resource *": {"ec2:DescribeInstances": "allowed", "iam:CreateUser": "implicitDeny", "s3:ListAllMyBuckets": "implicitDeny", "ssm:StartSession": "implicitDeny"}
+  },
+  "portal_visibility_test": "PASS 2026-11-28 19:11 local - Chewbacca portal shows AWS accounts (1): 461593447802 with role BalericaBank-Operator"
+}

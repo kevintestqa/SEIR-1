@@ -1,0 +1,40 @@
+{
+  "TestUser": "chewbacca@pawkingdomai.com (Entra Member, object 3661ef8d-124e-46a4-a954-8e5645ebadae)",
+  "EntraAppAssignment": "Chewbacca -> AWS IAM Identity Center app, role User (8774f594-1d59-4279-b9d9-59ef09a23530)",
+  "IdentityCenterUser": {
+    "UserName": "chewbacca@pawkingdomai.com",
+    "UserId": "949844d8-c0f1-7034-a882-8c3a870f073d",
+    "CreatedManually": "pre-SCIM, Gate 05 step 6"
+  },
+  "NameIdSource": "user.userprincipalname",
+  "EntraSaml": {
+    "Identifier": "https://us-east-1.signin.aws.amazon.com/platform/saml/d-9066667d3b",
+    "ReplyUrls": [
+      "https://us-east-1.signin.aws/platform/saml/acs/4941442d246eed47-e5ad-419b-9a76-d0ba2cd45f9c",
+      "https://us-east-1.sso.signin.aws/platform/saml/acs/4941442d246eed47-e5ad-419b-9a76-d0ba2cd45f9c"
+    ],
+    "SignOnUrl": "https://ssoins-7223e73cd6c754d8.portal.us-east-1.app.aws",
+    "PreferredSingleSignOnMode": "saml",
+    "SigningCertThumbprint": "C423FABD9473AC3A68F979A938DD72F0DCDF0943",
+    "SigningCertExpires": "2029-11-28"
+  },
+  "EntraIdpMetadata": {
+    "EntityId": "https://sts.windows.net/737f0ed3-028c-4975-9748-1d8d50921545/",
+    "SsoUrl": "https://login.microsoftonline.com/737f0ed3-028c-4975-9748-1d8d50921545/saml2"
+  },
+  "AwsIdentitySource": "External identity provider (Microsoft Entra), changed 2026-11-28 ~23:24 UTC",
+  "AuthTest": "Chewbacca signed in to the AWS access portal via Entra; portal empty (no permission sets) as expected",
+  "CloudTrail": [
+    "23:24:56 CredentialChallenge EXTERNAL_IDP",
+    "23:25:25 UserAuthentication EXTERNAL_IDP user 949844d8-...",
+    "23:25:25 CredentialVerification EXTERNAL_IDP",
+    "23:25:26 Authenticate",
+    "23:25:27 ListApplications"
+  ],
+  "PermissionSets": 0,
+  "BALBANK-APP01": "EC2AMAZ-7TQT077 in corp.balericabank.com, PartOfDomain True, SecureChannel True",
+  "EntraSignInLog": [
+    "2026-11-28T23:25:21Z AWS IAM Identity Center app - 50140 'Keep me signed in' interrupt (normal prompt, not a failure)",
+    "2026-11-28T23:25:25Z AWS IAM Identity Center app - Success (errorCode 0)"
+  ]
+}

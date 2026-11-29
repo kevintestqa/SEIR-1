@@ -1,0 +1,27 @@
+{
+  "gate": "08 - Tag the Balerica Bank AWS estate",
+  "date": "2026-11-28",
+  "canonical_tags": {"Project": "BalericaBank", "Environment": "SEIR", "Application": "BalericaLegacyBank"},
+  "authorization_tag": "Project=BalericaBank (Gate 09 boundary; operators must not get CreateTags/DeleteTags)",
+  "tagged_this_gate": [
+    "i-0ff582dcff2cb7c5b BALBANK-APP01 (had Name only)",
+    "vol-0ab12dae492e1b118 root volume 30GB (untagged)",
+    "vpc-0cccbe5848705dc94, subnet-08b2c5b12cf9c83e7, subnet-0e7f7696aa5cbc901 (added Application)",
+    "sg-069ac7bb1bf23dece d-90666676c2_controllers (untagged)",
+    "d-90666676c2 Managed AD directory (untagged)"
+  ],
+  "already_tagged": ["sg-070790655b0cfce01", "sg-0ff0c0f3414c58eab", "4 VPC endpoints", "rtb-05c757df698c8268b", "instance-profile BalericaLegacyBankEC2Role"],
+  "not_tagged_by_design": {
+    "s3": "23 buckets, none Balerica-owned",
+    "secrets": "satellite-920/rds/mysql, lab2/rds/mysql - unrelated",
+    "lambda": "none", "rds": "none",
+    "default_sg": "sg-04959300844445433 left untagged"
+  },
+  "control_resource": {
+    "name": "NOT-BALERICA-TEST01", "instance": "i-06a05d2303c10777a", "volume": "vol-0297fb6f095585e09",
+    "type": "t3.micro AL2023 ami-000d209a4fc9822c4", "vpc": "default vpc-0b6d387a59cf91d14 / subnet-0916678797a4ac9b7 (us-east-1a)",
+    "public_ip": false, "imdsv2": "required", "state": "stopped",
+    "tags": {"Project": "OtherProject", "Environment": "SEIR", "Application": "ControlResource"}
+  },
+  "tagging_api_inventory": {"Project=BalericaBank": 17, "Project=OtherProject": 2}
+}

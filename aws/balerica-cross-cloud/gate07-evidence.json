@@ -1,0 +1,50 @@
+{
+  "gate": "07 - Balerica Entra access groups",
+  "date": "2026-11-28",
+  "entra_groups": {
+    "AWS_Balerica_ReadOnly": {
+      "entra_id": "975bffe6-be44-4cb4-846c-50bc8c3d03fb",
+      "aws_group_id": "f418c488-c021-702a-b8b0-b47a81ee5a72",
+      "members": []
+    },
+    "AWS_Balerica_Operators": {
+      "entra_id": "37eab22d-e4dd-4913-bcb6-54b63f8d899c",
+      "aws_group_id": "74f864f8-9071-70c1-5567-610970836f87",
+      "members": [
+        "Chewbacca (direct)"
+      ]
+    },
+    "AWS_Balerica_Admins": {
+      "entra_id": "cf6e396d-443e-4284-879d-a4bcfd3736ac",
+      "aws_group_id": "14185458-d0e1-7026-2c91-42728455ba83",
+      "members": []
+    }
+  },
+  "app_assignments": {
+    "service_principal": "65fe1187-94ce-4d40-b275-cfc937981b9d",
+    "app_role": "User 8774f594-1d59-4279-b9d9-59ef09a23530",
+    "groups_assigned": [
+      "AWS_Balerica_ReadOnly",
+      "AWS_Balerica_Operators",
+      "AWS_Balerica_Admins",
+      "AWS_SCIM_Gate06_Test"
+    ],
+    "chewbacca_direct_assignment": "removed (was je9hNk4S...); access now via AWS_Balerica_Operators only"
+  },
+  "scim": {
+    "method": "Graph provisionOnDemand, rule 03f7d90d-bf71-41b1-bda6-aaf0ddbee5d8 (USERGROUP_OUTBOUND_USERGROUP)",
+    "chewbacca_aws_user": "949844d8-c0f1-7034-a882-8c3a870f073d, ENABLED",
+    "aws_membership": {
+      "ReadOnly": false,
+      "Operators": true,
+      "Admins": false
+    }
+  },
+  "membership_change_test": {
+    "remove_from_operators": "SCIM removed membership AND soft-deleted (disabled) the AWS user, because Operators was the only assignment path",
+    "restore": "user re-enabled with same UserId (no duplicate); membership needed a second group sync to reappear",
+    "final_state": "restored"
+  },
+  "permission_sets": "none (by design in Gate 07)",
+  "saml_after_direct_removal": "PASS 2026-11-28 19:03 local: Chewbacca signed in to access portal via group-based assignment; AWS accounts (0) as expected (no permission sets yet). CloudTrail/Entra sign-in log entries lagging at check time."
+}

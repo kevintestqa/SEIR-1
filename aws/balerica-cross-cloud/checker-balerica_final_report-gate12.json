@@ -1,0 +1,845 @@
+{
+  "generated_at_utc": "2026-11-29T01:33:18.067904+00:00",
+  "script": "Final_All_Gates_Checker.py",
+  "configuration": {
+    "aws_region": "us-east-1",
+    "sso_region": "us-east-1",
+    "directory_name": "corp.balericabank.com",
+    "directory_edition": "Standard",
+    "instance_tag": "BALBANK-APP01",
+    "control_instance_tag": "NOT-BALERICA-TEST01",
+    "role_name": "BalericaLegacyBankEC2Role",
+    "entra_app_name": "AWS IAM Identity Center (successor to AWS Single Sign-On)",
+    "user_upn": "chewbacca@pawkingdomai.com",
+    "operator_profile": "balerica-operator",
+    "expect_revoked": true,
+    "permission_set_name": "BalericaBank-Operator",
+    "project_tag": "BalericaBank",
+    "environment_tag": "SEIR",
+    "application_tag": "BalericaLegacyBank",
+    "remote_windows_checks": true
+  },
+  "summary": {
+    "PASS": 95,
+    "FAIL": 1,
+    "ERROR": 2,
+    "MANUAL": 8
+  },
+  "per_gate": {
+    "Gate01": {
+      "PASS": 10,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 0
+    },
+    "Gate02": {
+      "PASS": 11,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 0
+    },
+    "Gate03": {
+      "PASS": 9,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 1
+    },
+    "Gate04": {
+      "PASS": 5,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 1
+    },
+    "Gate05": {
+      "PASS": 8,
+      "FAIL": 1,
+      "ERROR": 0,
+      "MANUAL": 3
+    },
+    "Gate06": {
+      "PASS": 2,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 1
+    },
+    "Gate07": {
+      "PASS": 18,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 0
+    },
+    "Gate08": {
+      "PASS": 10,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 1
+    },
+    "Gate09": {
+      "PASS": 19,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 0
+    },
+    "Gate10": {
+      "PASS": 0,
+      "FAIL": 0,
+      "ERROR": 1,
+      "MANUAL": 0
+    },
+    "Gate11": {
+      "PASS": 0,
+      "FAIL": 0,
+      "ERROR": 1,
+      "MANUAL": 0
+    },
+    "Gate12": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "MANUAL": 1
+    }
+  },
+  "results": [
+    {
+      "gate": 1,
+      "check": "AWS CLI installed",
+      "status": "PASS",
+      "detail": "/opt/homebrew/bin/aws"
+    },
+    {
+      "gate": 1,
+      "check": "AWS authentication",
+      "status": "PASS",
+      "detail": "Authenticated to AWS account 461593447802",
+      "evidence": {
+        "Account": "461593447802",
+        "Arn": "arn:aws:iam::461593447802:user/Cloud"
+      }
+    },
+    {
+      "gate": 1,
+      "check": "Managed Microsoft AD exists",
+      "status": "PASS",
+      "detail": "corp.balericabank.com -> d-90666676c2",
+      "evidence": {
+        "DirectoryId": "d-90666676c2",
+        "Name": "corp.balericabank.com",
+        "ShortName": "BALBANK"
+      }
+    },
+    {
+      "gate": 1,
+      "check": "Directory status",
+      "status": "PASS",
+      "detail": "Stage='Active'; expected 'Active'."
+    },
+    {
+      "gate": 1,
+      "check": "Directory edition",
+      "status": "PASS",
+      "detail": "Edition='Standard'; expected 'Standard'."
+    },
+    {
+      "gate": 1,
+      "check": "Directory VPC recorded",
+      "status": "PASS",
+      "detail": "VpcId='vpc-0cccbe5848705dc94'"
+    },
+    {
+      "gate": 1,
+      "check": "Two directory subnets",
+      "status": "PASS",
+      "detail": "Subnets=['subnet-08b2c5b12cf9c83e7', 'subnet-0e7f7696aa5cbc901']"
+    },
+    {
+      "gate": 1,
+      "check": "Two distinct Availability Zones",
+      "status": "PASS",
+      "detail": "AvailabilityZones=['us-east-1a', 'us-east-1b']"
+    },
+    {
+      "gate": 1,
+      "check": "Two directory DNS addresses",
+      "status": "PASS",
+      "detail": "DnsIpAddrs=['10.30.10.57', '10.30.20.130']"
+    },
+    {
+      "gate": 1,
+      "check": "Directory VPC default tenancy",
+      "status": "PASS",
+      "detail": "InstanceTenancy='default', CIDR='10.30.0.0/16'"
+    },
+    {
+      "gate": 2,
+      "check": "Balerica EC2 IAM role exists",
+      "status": "PASS",
+      "detail": "Role=BalericaLegacyBankEC2Role",
+      "evidence": {
+        "Arn": "arn:aws:iam::461593447802:role/BalericaLegacyBankEC2Role"
+      }
+    },
+    {
+      "gate": 2,
+      "check": "Required SSM IAM policies",
+      "status": "PASS",
+      "detail": "Both required managed policies are attached.",
+      "evidence": {
+        "AttachedPolicyNames": [
+          "AmazonSSMDirectoryServiceAccess",
+          "AmazonSSMManagedInstanceCore"
+        ]
+      }
+    },
+    {
+      "gate": 2,
+      "check": "BALBANK-APP01 exists",
+      "status": "PASS",
+      "detail": "InstanceId=i-0ff582dcff2cb7c5b, State=running"
+    },
+    {
+      "gate": 2,
+      "check": "BALBANK-APP01 running",
+      "status": "PASS",
+      "detail": "State='running'; expected 'running'."
+    },
+    {
+      "gate": 2,
+      "check": "Instance VPC matches directory VPC",
+      "status": "PASS",
+      "detail": "InstanceVpc=vpc-0cccbe5848705dc94, DirectoryVpc=vpc-0cccbe5848705dc94"
+    },
+    {
+      "gate": 2,
+      "check": "EC2 instance profile attached",
+      "status": "PASS",
+      "detail": "arn:aws:iam::461593447802:instance-profile/BalericaLegacyBankEC2Role"
+    },
+    {
+      "gate": 2,
+      "check": "Instance profile contains expected role",
+      "status": "PASS",
+      "detail": "Profile=BalericaLegacyBankEC2Role, Roles=['BalericaLegacyBankEC2Role']"
+    },
+    {
+      "gate": 2,
+      "check": "SSM managed-node status",
+      "status": "PASS",
+      "detail": "PingStatus='Online'",
+      "evidence": {
+        "AgentVersion": "3.3.5700.0",
+        "PlatformName": "Microsoft Windows Server 2025 Datacenter"
+      }
+    },
+    {
+      "gate": 2,
+      "check": "Windows domain membership",
+      "status": "PASS",
+      "detail": "Domain='corp.balericabank.com', PartOfDomain='True'"
+    },
+    {
+      "gate": 2,
+      "check": "Windows secure channel",
+      "status": "PASS",
+      "detail": "Test-ComputerSecureChannel='True'"
+    },
+    {
+      "gate": 2,
+      "check": "Domain controller discovery",
+      "status": "PASS",
+      "detail": "nltest located a domain controller.",
+      "evidence": {
+        "SSMCommandId": "ece3db51-266a-4d04-96f6-4b4bbb639f09"
+      }
+    },
+    {
+      "gate": 3,
+      "check": "AWS Organizations exists",
+      "status": "PASS",
+      "detail": "OrganizationId='o-f78gibjue1'"
+    },
+    {
+      "gate": 3,
+      "check": "Organizations all features",
+      "status": "PASS",
+      "detail": "FeatureSet='ALL'; expected 'ALL'."
+    },
+    {
+      "gate": 3,
+      "check": "Management-account context",
+      "status": "PASS",
+      "detail": "Current account is the management account (461593447802)."
+    },
+    {
+      "gate": 3,
+      "check": "Organization IAM Identity Center instance",
+      "status": "PASS",
+      "detail": "InstanceArn=arn:aws:sso:::instance/ssoins-7223e73cd6c754d8"
+    },
+    {
+      "gate": 3,
+      "check": "IAM Identity Center status",
+      "status": "PASS",
+      "detail": "Status='ACTIVE'; expected 'ACTIVE'."
+    },
+    {
+      "gate": 3,
+      "check": "IAM Identity Center primary region",
+      "status": "PASS",
+      "detail": "PrimaryRegion='us-east-1'; expected 'us-east-1'."
+    },
+    {
+      "gate": 3,
+      "check": "Identity Center owner is management account",
+      "status": "PASS",
+      "detail": "OwnerAccountId=461593447802, ManagementAccountId=461593447802"
+    },
+    {
+      "gate": 3,
+      "check": "Identity Store ID",
+      "status": "PASS",
+      "detail": "IdentityStoreId='d-9066667d3b'"
+    },
+    {
+      "gate": 3,
+      "check": "Permission-set API available",
+      "status": "PASS",
+      "detail": "Permission-set API succeeded; 1 set(s) currently exist."
+    },
+    {
+      "gate": 3,
+      "check": "AWS access portal URL",
+      "status": "MANUAL",
+      "detail": "Verify the AWS access portal URL in IAM Identity Center > Dashboard/Settings."
+    },
+    {
+      "gate": 4,
+      "check": "Azure CLI installed",
+      "status": "PASS",
+      "detail": "/opt/homebrew/bin/az"
+    },
+    {
+      "gate": 4,
+      "check": "Azure/Entra authentication",
+      "status": "PASS",
+      "detail": "TenantId='737f0ed3-028c-4975-9748-1d8d50921545', User='<admin-redacted>'"
+    },
+    {
+      "gate": 4,
+      "check": "AWS IAM Identity Center enterprise application",
+      "status": "PASS",
+      "detail": "ObjectId=65fe1187-94ce-4d40-b275-cfc937981b9d, AppId=21f47184-2a25-450a-be07-900e1f41befa"
+    },
+    {
+      "gate": 4,
+      "check": "Enterprise application enabled",
+      "status": "PASS",
+      "detail": "accountEnabled=True"
+    },
+    {
+      "gate": 4,
+      "check": "Enterprise application SSO mode",
+      "status": "PASS",
+      "detail": "preferredSingleSignOnMode='saml'."
+    },
+    {
+      "gate": 4,
+      "check": "SCIM provisioning not required yet",
+      "status": "MANUAL",
+      "detail": "Gate 04/05 should not require SCIM. Verify Provisioning is not treated as a prerequisite until Gate 06."
+    },
+    {
+      "gate": 5,
+      "check": "Entra SAML mode",
+      "status": "PASS",
+      "detail": "Enterprise application reports SAML SSO mode."
+    },
+    {
+      "gate": 5,
+      "check": "Entra SAML Reply/ACS URL present",
+      "status": "PASS",
+      "detail": "2 reply URL(s) exposed by Graph.",
+      "evidence": {
+        "replyUrls": [
+          "https://us-east-1.sso.signin.aws/platform/saml/acs/4941442d246eed47-e5ad-419b-9a76-d0ba2cd45f9c",
+          "https://us-east-1.signin.aws/platform/saml/acs/4941442d246eed47-e5ad-419b-9a76-d0ba2cd45f9c"
+        ]
+      }
+    },
+    {
+      "gate": 5,
+      "check": "Entra SAML identifier present",
+      "status": "PASS",
+      "detail": "2 service principal identifier(s) present.",
+      "evidence": {
+        "servicePrincipalNames": [
+          "https://us-east-1.signin.aws.amazon.com/platform/saml/d-9066667d3b",
+          "21f47184-2a25-450a-be07-900e1f41befa"
+        ]
+      }
+    },
+    {
+      "gate": 5,
+      "check": "Entra test user exists",
+      "status": "PASS",
+      "detail": "UPN='chewbacca@pawkingdomai.com'"
+    },
+    {
+      "gate": 5,
+      "check": "Entra test user is Member",
+      "status": "PASS",
+      "detail": "UserType='Member'; expected 'Member'."
+    },
+    {
+      "gate": 5,
+      "check": "Entra test user enabled",
+      "status": "PASS",
+      "detail": "accountEnabled=True"
+    },
+    {
+      "gate": 5,
+      "check": "Test user directly assigned to Entra enterprise app",
+      "status": "FAIL",
+      "detail": "No direct app assignment found for this user. If the lab intentionally uses group assignment, verify manually."
+    },
+    {
+      "gate": 5,
+      "check": "Matching IAM Identity Center username",
+      "status": "PASS",
+      "detail": "Entra UPN='chewbacca@pawkingdomai.com', IdentityCenter UserName='chewbacca@pawkingdomai.com'",
+      "evidence": {
+        "UserId": "949844d8-c0f1-7034-a882-8c3a870f073d"
+      }
+    },
+    {
+      "gate": 5,
+      "check": "AWS identity source = External identity provider",
+      "status": "MANUAL",
+      "detail": "AWS CLI does not expose a simple read-only current identity-source type in sso-admin. Verify IAM Identity Center > Settings > Identity source shows 'External identity provider'."
+    },
+    {
+      "gate": 5,
+      "check": "Provisioning remains manual before Gate 06",
+      "status": "MANUAL",
+      "detail": "Verify AWS shows manual provisioning / SCIM is not yet configured."
+    },
+    {
+      "gate": 5,
+      "check": "Entra sign-in evidence",
+      "status": "PASS",
+      "detail": "Latest AWS IAM Identity Center sign-in succeeded at 2026-11-29T01:20:38Z.",
+      "evidence": {
+        "createdDateTime": "2026-11-29T01:20:38Z",
+        "appDisplayName": "AWS IAM Identity Center (successor to AWS Single Sign-On)",
+        "conditionalAccessStatus": "notApplied"
+      }
+    },
+    {
+      "gate": 5,
+      "check": "SP-initiated SAML authentication",
+      "status": "MANUAL",
+      "detail": "Use a fresh private/incognito browser: open the AWS access portal, authenticate through Entra, and verify the AWS portal loads. An empty account list is acceptable at Gate 05."
+    },
+    {
+      "gate": 6,
+      "check": "Entra provisioning job",
+      "status": "PASS",
+      "detail": "Found 1 provisioning job(s); active=1.",
+      "evidence": [
+        {
+          "id": "aWSSingleSignon.737f0ed3028c497597481d8d50921545.21f47184-2a25-450a-be07-900e1f41befa",
+          "templateId": "aWSSingleSignon",
+          "statusCode": "Active",
+          "scheduleState": "Active"
+        }
+      ]
+    },
+    {
+      "gate": 6,
+      "check": "SCIM-provisioned AWS identity objects",
+      "status": "PASS",
+      "detail": "Found 3 expected Balerica group(s) in the IAM Identity Center identity store.",
+      "evidence": [
+        {
+          "DisplayName": "AWS_Balerica_ReadOnly",
+          "GroupId": "f418c488-c021-702a-b8b0-b47a81ee5a72",
+          "ExternalIds": [
+            {
+              "Issuer": "arn:aws:identitystore::461593447802:identitystore/d-9066667d3b/provisioningtenant/94587478-e091-7068-4916-696a5fa4a5f5",
+              "Id": "975bffe6-be44-4cb4-846c-50bc8c3d03fb"
+            }
+          ]
+        },
+        {
+          "DisplayName": "AWS_Balerica_Operators",
+          "GroupId": "74f864f8-9071-70c1-5567-610970836f87",
+          "ExternalIds": [
+            {
+              "Issuer": "arn:aws:identitystore::461593447802:identitystore/d-9066667d3b/provisioningtenant/94587478-e091-7068-4916-696a5fa4a5f5",
+              "Id": "37eab22d-e4dd-4913-bcb6-54b63f8d899c"
+            }
+          ]
+        },
+        {
+          "DisplayName": "AWS_Balerica_Admins",
+          "GroupId": "14185458-d0e1-7026-2c91-42728455ba83",
+          "ExternalIds": [
+            {
+              "Issuer": "arn:aws:identitystore::461593447802:identitystore/d-9066667d3b/provisioningtenant/94587478-e091-7068-4916-696a5fa4a5f5",
+              "Id": "cf6e396d-443e-4284-879d-a4bcfd3736ac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gate": 6,
+      "check": "SCIM endpoint/token handling",
+      "status": "MANUAL",
+      "detail": "Verify AWS automatic provisioning is enabled and the SCIM token is stored securely. The checker intentionally never requests or prints the token."
+    },
+    {
+      "gate": 7,
+      "check": "Entra test user",
+      "status": "PASS",
+      "detail": "UPN='chewbacca@pawkingdomai.com', ObjectId='3661ef8d-124e-46a4-a954-8e5645ebadae'"
+    },
+    {
+      "gate": 7,
+      "check": "Entra group AWS_Balerica_ReadOnly",
+      "status": "PASS",
+      "detail": "ObjectId=975bffe6-be44-4cb4-846c-50bc8c3d03fb"
+    },
+    {
+      "gate": 7,
+      "check": "Entra group AWS_Balerica_Operators",
+      "status": "PASS",
+      "detail": "ObjectId=37eab22d-e4dd-4913-bcb6-54b63f8d899c"
+    },
+    {
+      "gate": 7,
+      "check": "Entra group AWS_Balerica_Admins",
+      "status": "PASS",
+      "detail": "ObjectId=cf6e396d-443e-4284-879d-a4bcfd3736ac"
+    },
+    {
+      "gate": 7,
+      "check": "AWS_Balerica_ReadOnly assigned to enterprise app",
+      "status": "PASS",
+      "detail": "Group assignment found."
+    },
+    {
+      "gate": 7,
+      "check": "AWS_Balerica_Operators assigned to enterprise app",
+      "status": "PASS",
+      "detail": "Group assignment found."
+    },
+    {
+      "gate": 7,
+      "check": "AWS_Balerica_Admins assigned to enterprise app",
+      "status": "PASS",
+      "detail": "Group assignment found."
+    },
+    {
+      "gate": 7,
+      "check": "Gate 05 direct user assignment removed",
+      "status": "PASS",
+      "detail": "No direct enterprise-app assignment found for the test user."
+    },
+    {
+      "gate": 7,
+      "check": "AWS Identity Store group AWS_Balerica_ReadOnly",
+      "status": "PASS",
+      "detail": "GroupId=f418c488-c021-702a-b8b0-b47a81ee5a72"
+    },
+    {
+      "gate": 7,
+      "check": "AWS Identity Store group AWS_Balerica_Operators",
+      "status": "PASS",
+      "detail": "GroupId=74f864f8-9071-70c1-5567-610970836f87"
+    },
+    {
+      "gate": 7,
+      "check": "AWS Identity Store group AWS_Balerica_Admins",
+      "status": "PASS",
+      "detail": "GroupId=14185458-d0e1-7026-2c91-42728455ba83"
+    },
+    {
+      "gate": 7,
+      "check": "AWS test user",
+      "status": "PASS",
+      "detail": "UserId=949844d8-c0f1-7034-a882-8c3a870f073d"
+    },
+    {
+      "gate": 7,
+      "check": "Entra membership AWS_Balerica_ReadOnly",
+      "status": "PASS",
+      "detail": "member=False, expected=False"
+    },
+    {
+      "gate": 7,
+      "check": "Entra membership AWS_Balerica_Operators",
+      "status": "PASS",
+      "detail": "member=False, expected=False"
+    },
+    {
+      "gate": 7,
+      "check": "Entra membership AWS_Balerica_Admins",
+      "status": "PASS",
+      "detail": "member=False, expected=False"
+    },
+    {
+      "gate": 7,
+      "check": "AWS membership AWS_Balerica_ReadOnly",
+      "status": "PASS",
+      "detail": "member=False, expected=False"
+    },
+    {
+      "gate": 7,
+      "check": "AWS membership AWS_Balerica_Operators",
+      "status": "PASS",
+      "detail": "member=False, expected=False"
+    },
+    {
+      "gate": 7,
+      "check": "AWS membership AWS_Balerica_Admins",
+      "status": "PASS",
+      "detail": "member=False, expected=False"
+    },
+    {
+      "gate": 8,
+      "check": "Balerica instance exists",
+      "status": "PASS",
+      "detail": "InstanceId=i-0ff582dcff2cb7c5b"
+    },
+    {
+      "gate": 8,
+      "check": "BALBANK-APP01 tag Project",
+      "status": "PASS",
+      "detail": "actual='BalericaBank', expected='BalericaBank'"
+    },
+    {
+      "gate": 8,
+      "check": "BALBANK-APP01 tag Environment",
+      "status": "PASS",
+      "detail": "actual='SEIR', expected='SEIR'"
+    },
+    {
+      "gate": 8,
+      "check": "BALBANK-APP01 tag Application",
+      "status": "PASS",
+      "detail": "actual='BalericaLegacyBank', expected='BalericaLegacyBank'"
+    },
+    {
+      "gate": 8,
+      "check": "Balerica EBS volume tags",
+      "status": "PASS",
+      "detail": "All attached EBS volumes carry the canonical Balerica tags.",
+      "evidence": {
+        "VolumeIds": [
+          "vol-0ab12dae492e1b118"
+        ]
+      }
+    },
+    {
+      "gate": 8,
+      "check": "Control resource exists",
+      "status": "PASS",
+      "detail": "InstanceId=i-06a05d2303c10777a"
+    },
+    {
+      "gate": 8,
+      "check": "Control resource tag Project",
+      "status": "PASS",
+      "detail": "actual='OtherProject', expected='OtherProject'"
+    },
+    {
+      "gate": 8,
+      "check": "Control resource tag Environment",
+      "status": "PASS",
+      "detail": "actual='SEIR', expected='SEIR'"
+    },
+    {
+      "gate": 8,
+      "check": "Control resource tag Application",
+      "status": "PASS",
+      "detail": "actual='ControlResource', expected='ControlResource'"
+    },
+    {
+      "gate": 8,
+      "check": "Positive/negative project boundary",
+      "status": "PASS",
+      "detail": "Balerica Project='BalericaBank'; Control Project='OtherProject'"
+    },
+    {
+      "gate": 8,
+      "check": "Shared-resource ownership review",
+      "status": "MANUAL",
+      "detail": "Verify shared VPC/subnet/security-group resources were not falsely tagged as Project=BalericaBank. This ownership judgment cannot be inferred safely from APIs alone."
+    },
+    {
+      "gate": 9,
+      "check": "BalericaBank-Operator permission set",
+      "status": "PASS",
+      "detail": "PermissionSetArn=arn:aws:sso:::permissionSet/ssoins-7223e73cd6c754d8/ps-904a434dfae0c81f"
+    },
+    {
+      "gate": 9,
+      "check": "Permission-set session duration",
+      "status": "PASS",
+      "detail": "SessionDuration='PT1H', expected='PT1H'"
+    },
+    {
+      "gate": 9,
+      "check": "Inline policy",
+      "status": "PASS",
+      "detail": "Inline policy retrieved and parsed successfully."
+    },
+    {
+      "gate": 9,
+      "check": "Policy allows ec2:DescribeInstances",
+      "status": "PASS",
+      "detail": "Allowed."
+    },
+    {
+      "gate": 9,
+      "check": "Policy allows ec2:DescribeInstanceStatus",
+      "status": "PASS",
+      "detail": "Allowed."
+    },
+    {
+      "gate": 9,
+      "check": "Policy allows ec2:DescribeTags",
+      "status": "PASS",
+      "detail": "Allowed."
+    },
+    {
+      "gate": 9,
+      "check": "Tag-scoped ec2:StartInstances",
+      "status": "PASS",
+      "detail": "Allowed only through a resource-scoped statement with both Project=BalericaBank and Environment=SEIR conditions."
+    },
+    {
+      "gate": 9,
+      "check": "Tag-scoped ec2:StopInstances",
+      "status": "PASS",
+      "detail": "Allowed only through a resource-scoped statement with both Project=BalericaBank and Environment=SEIR conditions."
+    },
+    {
+      "gate": 9,
+      "check": "Tag-scoped ec2:RebootInstances",
+      "status": "PASS",
+      "detail": "Allowed only through a resource-scoped statement with both Project=BalericaBank and Environment=SEIR conditions."
+    },
+    {
+      "gate": 9,
+      "check": "Policy does not allow ec2:TerminateInstances",
+      "status": "PASS",
+      "detail": "No Allow statement covers this prohibited action."
+    },
+    {
+      "gate": 9,
+      "check": "Policy does not allow ec2:CreateTags",
+      "status": "PASS",
+      "detail": "No Allow statement covers this prohibited action."
+    },
+    {
+      "gate": 9,
+      "check": "Policy does not allow ec2:DeleteTags",
+      "status": "PASS",
+      "detail": "No Allow statement covers this prohibited action."
+    },
+    {
+      "gate": 9,
+      "check": "Policy does not allow iam:CreateRole",
+      "status": "PASS",
+      "detail": "No Allow statement covers this prohibited action."
+    },
+    {
+      "gate": 9,
+      "check": "Policy does not allow sso-admin:CreatePermissionSet",
+      "status": "PASS",
+      "detail": "No Allow statement covers this prohibited action."
+    },
+    {
+      "gate": 9,
+      "check": "Policy does not allow organizations:CreateAccount",
+      "status": "PASS",
+      "detail": "No Allow statement covers this prohibited action."
+    },
+    {
+      "gate": 9,
+      "check": "AdministratorAccess not attached",
+      "status": "PASS",
+      "detail": "AdministratorAccess is not attached.",
+      "evidence": []
+    },
+    {
+      "gate": 9,
+      "check": "Operators account assignment",
+      "status": "PASS",
+      "detail": "AWS_Balerica_Operators is assigned to BalericaBank-Operator in the target account.",
+      "evidence": [
+        {
+          "AccountId": "461593447802",
+          "PermissionSetArn": "arn:aws:sso:::permissionSet/ssoins-7223e73cd6c754d8/ps-904a434dfae0c81f",
+          "PrincipalType": "GROUP",
+          "PrincipalId": "74f864f8-9071-70c1-5567-610970836f87"
+        }
+      ]
+    },
+    {
+      "gate": 9,
+      "check": "Permission set provisioned to account",
+      "status": "PASS",
+      "detail": "Permission set is provisioned to the target account."
+    },
+    {
+      "gate": 9,
+      "check": "AWSReservedSSO role",
+      "status": "PASS",
+      "detail": "Found 1 role(s) matching AWSReservedSSO_BalericaBank-Operator_*.",
+      "evidence": [
+        {
+          "RoleName": "AWSReservedSSO_BalericaBank-Operator_e2976a5988b7488b",
+          "Arn": "arn:aws:iam::461593447802:role/aws-reserved/sso.amazonaws.com/AWSReservedSSO_BalericaBank-Operator_e2976a5988b7488b"
+        }
+      ]
+    },
+    {
+      "gate": 10,
+      "check": "Federated Operator CLI session",
+      "status": "ERROR",
+      "detail": "Profile 'balerica-operator' is not usable: aws: [ERROR]: Error loading SSO Token: Token for balerica does not exist"
+    },
+    {
+      "gate": 11,
+      "check": "Negative authorization dry-run",
+      "status": "ERROR",
+      "detail": "Unexpected dry-run result: aws: [ERROR]: Error loading SSO Token: Token for balerica does not exist"
+    },
+    {
+      "gate": 12,
+      "check": "Entra Operators membership removed",
+      "status": "PASS",
+      "detail": "member=False; expected=False"
+    },
+    {
+      "gate": 12,
+      "check": "AWS Operators membership removed",
+      "status": "PASS",
+      "detail": "member=False; expected=False after SCIM synchronization."
+    },
+    {
+      "gate": 12,
+      "check": "Permission-set infrastructure preserved",
+      "status": "PASS",
+      "detail": "BalericaBank-Operator and its group-based account assignment remain in place; only the user's group membership changed."
+    },
+    {
+      "gate": 12,
+      "check": "Fresh-session access-off proof",
+      "status": "MANUAL",
+      "detail": "Existing AWS sessions can remain valid until expiration. Use a fresh/private browser or newly authenticated SSO session and prove BalericaBank-Operator is no longer obtainable by the removed user."
+    }
+  ]
+}

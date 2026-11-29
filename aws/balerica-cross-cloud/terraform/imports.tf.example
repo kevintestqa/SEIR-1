@@ -1,0 +1,148 @@
+# Adopt the environment that was built by hand in Gates 01–12 instead of creating a
+# second copy. Rename to imports.tf, run `terraform plan`, review, then `terraform apply`.
+# Delete imports.tf afterwards. Requires stage-2 settings (enable_account_assignment = true)
+# for the account assignment import.
+
+# --- Network (Gates 01–02)
+import {
+  to = aws_vpc.balerica
+  id = "vpc-0cccbe5848705dc94"
+}
+import {
+  to = aws_subnet.private["a"]
+  id = "subnet-08b2c5b12cf9c83e7"
+}
+import {
+  to = aws_subnet.private["b"]
+  id = "subnet-0e7f7696aa5cbc901"
+}
+import {
+  to = aws_route_table.private
+  id = "rtb-05c757df698c8268b"
+}
+# If the subnets were only implicitly associated with this route table, these two
+# imports fail — delete them and let Terraform create explicit associations.
+import {
+  to = aws_route_table_association.private["a"]
+  id = "subnet-08b2c5b12cf9c83e7/rtb-05c757df698c8268b"
+}
+import {
+  to = aws_route_table_association.private["b"]
+  id = "subnet-0e7f7696aa5cbc901/rtb-05c757df698c8268b"
+}
+import {
+  to = aws_security_group.endpoints
+  id = "sg-070790655b0cfce01"
+}
+import {
+  to = aws_security_group.app
+  id = "sg-0ff0c0f3414c58eab"
+}
+import {
+  to = aws_vpc_endpoint.interface["ssm"]
+  id = "vpce-067efe2469ab2301d"
+}
+import {
+  to = aws_vpc_endpoint.interface["ssmmessages"]
+  id = "vpce-0da13968db66da0d1"
+}
+import {
+  to = aws_vpc_endpoint.interface["ec2messages"]
+  id = "vpce-019f2c757e0dff97c"
+}
+import {
+  to = aws_vpc_endpoint.interface["ds"]
+  id = "vpce-0df6b25faadf3ec7d"
+}
+
+# --- Managed AD (Gate 01)
+import {
+  to = aws_directory_service_directory.balerica
+  id = "d-90666676c2"
+}
+
+import {
+  to = aws_ec2_tag.directory_sg["Project"]
+  id = "sg-069ac7bb1bf23dece,Project"
+}
+import {
+  to = aws_ec2_tag.directory_sg["Environment"]
+  id = "sg-069ac7bb1bf23dece,Environment"
+}
+import {
+  to = aws_ec2_tag.directory_sg["Application"]
+  id = "sg-069ac7bb1bf23dece,Application"
+}
+
+# --- EC2 + machine identity (Gates 02, 08)
+import {
+  to = aws_iam_role.app
+  id = "BalericaLegacyBankEC2Role"
+}
+import {
+  to = aws_iam_role_policy_attachment.app["AmazonSSMManagedInstanceCore"]
+  id = "BalericaLegacyBankEC2Role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+import {
+  to = aws_iam_role_policy_attachment.app["AmazonSSMDirectoryServiceAccess"]
+  id = "BalericaLegacyBankEC2Role/arn:aws:iam::aws:policy/AmazonSSMDirectoryServiceAccess"
+}
+import {
+  to = aws_iam_instance_profile.app
+  id = "BalericaLegacyBankEC2Role"
+}
+import {
+  to = aws_instance.app
+  id = "i-0ff582dcff2cb7c5b"
+}
+import {
+  to = aws_instance.control
+  id = "i-06a05d2303c10777a"
+}
+import {
+  to = aws_ec2_instance_state.control
+  id = "i-06a05d2303c10777a"
+}
+# The original domain join used the console's awsconfig_Domain_* association, which is
+# not imported. Terraform will add an AWS-JoinDirectoryServiceDomain association; on an
+# already-joined server it is a no-op.
+
+# --- IAM Identity Center (Gate 09)
+import {
+  to = aws_ssoadmin_permission_set.operator
+  id = "arn:aws:sso:::permissionSet/ssoins-7223e73cd6c754d8/ps-904a434dfae0c81f,arn:aws:sso:::instance/ssoins-7223e73cd6c754d8"
+}
+import {
+  to = aws_ssoadmin_permission_set_inline_policy.operator
+  id = "arn:aws:sso:::permissionSet/ssoins-7223e73cd6c754d8/ps-904a434dfae0c81f,arn:aws:sso:::instance/ssoins-7223e73cd6c754d8"
+}
+import {
+  to = aws_ssoadmin_account_assignment.operators[0]
+  id = "74f864f8-9071-70c1-5567-610970836f87,GROUP,461593447802,AWS_ACCOUNT,arn:aws:sso:::permissionSet/ssoins-7223e73cd6c754d8/ps-904a434dfae0c81f,arn:aws:sso:::instance/ssoins-7223e73cd6c754d8"
+}
+
+# --- Entra (Gate 07)
+import {
+  to = azuread_group.access["AWS_Balerica_ReadOnly"]
+  id = "/groups/975bffe6-be44-4cb4-846c-50bc8c3d03fb"
+}
+import {
+  to = azuread_group.access["AWS_Balerica_Operators"]
+  id = "/groups/37eab22d-e4dd-4913-bcb6-54b63f8d899c"
+}
+import {
+  to = azuread_group.access["AWS_Balerica_Admins"]
+  id = "/groups/cf6e396d-443e-4284-879d-a4bcfd3736ac"
+}
+import {
+  to = azuread_app_role_assignment.groups["AWS_Balerica_ReadOnly"]
+  id = "/servicePrincipals/65fe1187-94ce-4d40-b275-cfc937981b9d/appRoleAssignedTo/5v9bl0S-tEyEbFC8jD0D-2aLdeovCbhBlhpcaHUAtxo"
+}
+import {
+  to = azuread_app_role_assignment.groups["AWS_Balerica_Operators"]
+  id = "/servicePrincipals/65fe1187-94ce-4d40-b275-cfc937981b9d/appRoleAssignedTo/LbLqN93kE0m8tlS2P42JnD50d-njS59NhjJS6-ucau4"
+}
+import {
+  to = azuread_app_role_assignment.groups["AWS_Balerica_Admins"]
+  id = "/servicePrincipals/65fe1187-94ce-4d40-b275-cfc937981b9d/appRoleAssignedTo/bTluzz5EhEKHnaS8_Tc2rDH-EgG0BDFKpHCu_3T1tvE"
+}

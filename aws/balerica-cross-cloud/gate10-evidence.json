@@ -1,0 +1,27 @@
+{
+  "gate": "10 - Positive test: Entra user operates Balerica Bank",
+  "date": "2026-11-28 (UTC 2026-11-29)",
+  "cli_profile": "balerica-operator (sso-session balerica, start URL d-9066667d3b, role BalericaBank-Operator) - no static keys",
+  "sso_login": "aws sso login via browser, authenticated through Entra as Chewbacca",
+  "caller_identity": "arn:aws:sts::461593447802:assumed-role/AWSReservedSSO_BalericaBank-Operator_e2976a5988b7488b/chewbacca@pawkingdomai.com",
+  "target": "i-0ff582dcff2cb7c5b BALBANK-APP01 (Project=BalericaBank, Environment=SEIR)",
+  "dry_run_stop": "DryRunOperation (authorized) 01:20:58Z",
+  "real_operations_as_operator": {
+    "stop": "running -> stopping 01:21:04Z, stopped 01:21:35Z",
+    "start": "stopped -> pending, running 01:21:53Z"
+  },
+  "cloudtrail": {
+    "StopInstances dry-run": "01:20:58Z Client.DryRunOperation, principal AWSReservedSSO_BalericaBank-Operator/chewbacca",
+    "StopInstances": "01:21:04Z success, principal AWSReservedSSO_BalericaBank-Operator/chewbacca",
+    "StartInstances": "not yet delivered at check time (CloudTrail delay)"
+  },
+  "post_restart_verification_admin": {
+    "ssm_ping": "Online 01:22:59Z (EC2AMAZ-7TQT077.corp.balericabank.com)",
+    "domain": "corp.balericabank.com, PartOfDomain True",
+    "secure_channel": "True",
+    "nltest_dsgetdc": "IP-C613014D.corp.balericabank.com 10.30.10.57 - completed successfully",
+    "ssm_command": "bd4c9912-7ee8-4b1c-a0bb-5e580f9abedf"
+  },
+  "tags_after_restart_as_operator": {"Name": "BALBANK-APP01", "Project": "BalericaBank", "Environment": "SEIR", "Application": "BalericaLegacyBank"},
+  "note": "Windows hostname is EC2AMAZ-7TQT077, not BALBANK-APP01 (Name tag only) - lab's expected Name differs"
+}

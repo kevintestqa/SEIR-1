@@ -1,0 +1,19 @@
+{
+  "EntraTenantId": "737f0ed3-028c-4975-9748-1d8d50921545",
+  "EnterpriseApplicationName": "AWS IAM Identity Center (successor to AWS Single Sign-On)",
+  "NameNote": "Gallery default name (step 10 says keep default). Lab Graph filters on 'AWS IAM Identity Center' will not match; look up by object ID instead.",
+  "ApplicationId": "21f47184-2a25-450a-be07-900e1f41befa",
+  "ServicePrincipalObjectId": "65fe1187-94ce-4d40-b275-cfc937981b9d",
+  "AccountEnabled": true,
+  "AssignmentRequired": true,
+  "SingleSignOnMethod_Portal": "SAML (SAML-based Sign-on page)",
+  "PreferredSingleSignOnMode_Graph": null,
+  "DriftNote": "Graph shows preferredSingleSignOnMode null while the portal shows SAML; expected to be set when SAML config is saved in Gate 05 (lab 'Microsoft Drift Check').",
+  "BasicSamlConfiguration": "Not configured (Identifier and Reply URL blank) - Gate 05",
+  "TokenSigningCertificate": {"Status": "Active", "ThumbprintPrefix": "AF2071FB", "Expires": "2031-09-30"},
+  "UserAssignments": 0,
+  "ProvisioningJobs": 0,
+  "CreatedBy": "dev@kevinwillocksicloud.onmicrosoft.com (Global Administrator - least-privilege gap noted for step 4)",
+  "AwsIdentitySource": "Identity Center directory (unchanged)",
+  "BALBANK-APP01": "EC2AMAZ-7TQT077 in corp.balericabank.com, PartOfDomain True, SecureChannel True"
+}

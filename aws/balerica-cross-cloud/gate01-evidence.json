@@ -1,0 +1,16 @@
+{
+  "Directory": "corp.balericabank.com",
+  "NetBIOS": "BALBANK",
+  "DirectoryId": "d-90666676c2",
+  "Edition": "Standard",
+  "Status": "Active",
+  "Region": "us-east-1",
+  "VPC": "vpc-0cccbe5848705dc94",
+  "AZs": ["us-east-1a", "us-east-1b"],
+  "Subnets": ["subnet-08b2c5b12cf9c83e7", "subnet-0e7f7696aa5cbc901"],
+  "DNS": ["10.30.10.57", "10.30.20.130"],
+  "DirectorySecurityGroup": "sg-069ac7bb1bf23dece",
+  "ENIs": ["eni-06b725084928fa78a (10.30.10.57, us-east-1a)", "eni-03da7319807f97131 (10.30.20.130, us-east-1b)"],
+  "Created": "2026-11-28T21:42:16Z",
+  "Active": "2026-11-28T22:12:45Z"
+}

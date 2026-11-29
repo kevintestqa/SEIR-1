@@ -1,0 +1,39 @@
+{
+  "gate": "12 - Remove Entra group access and prove AWS revocation",
+  "date": "2026-11-28 (UTC 2026-11-29)",
+  "access_on_baseline_01:29:34Z": {
+    "entra_operators_member": true, "aws_operators_member": true, "aws_user": "ENABLED",
+    "app_assignment_path": "Group AWS_Balerica_Operators only (no direct assignment - step 9)",
+    "operator_session": "AWSReservedSSO_BalericaBank-Operator/chewbacca, stop --dry-run = DryRunOperation"
+  },
+  "revocation": {
+    "action": "Removed Chewbacca from AWS_Balerica_Operators in Entra at 01:29:49Z (only change made)",
+    "scim": "provisionOnDemand: EntrySynchronizationDeactivate + EntryExportUpdateSoftDelete (user out of scope -> disabled); group AWS_Balerica_Operators updated",
+    "aws_after": {"operators_member": false, "operators_member_count": 0, "user_object": "still exists, DISABLED"}
+  },
+  "architecture_unchanged": {
+    "group": "AWS_Balerica_Operators exists",
+    "permission_set": "BalericaBank-Operator PT1H, inline SIDs AllowEC2Discovery + OperateBalericaBankInstances",
+    "account_assignment": "GROUP 74f864f8-... on 461593447802 still present",
+    "policy_file": "unchanged"
+  },
+  "fresh_session_tests": {
+    "aws_sso_logout": "old local tokens/role creds cleared",
+    "browser_and_cli_login": "Entra blocked: AADSTS50105 - user not assigned (not a direct member of a group with access)",
+    "sts_get_caller_identity": "fails - no SSO token obtainable (no new BalericaBank-Operator session)",
+    "entra_signin_log": "errorCode 50105 recorded"
+  },
+  "workload_unchanged": {
+    "BALBANK-APP01": "running, tags intact, instance profile BalericaLegacyBankEC2Role (SSM core + DS access)",
+    "ssm": "Online",
+    "managed_ad": "d-90666676c2 Active, DNS 10.30.10.57/10.30.20.130",
+    "windows": "SecureChannel True, DC IP-C613014D located"
+  },
+  "final_checker": {
+    "with_operator_profile": "PASS 95 / FAIL 1 / ERROR 2 - Gate 10/11 ERROR = profile cannot obtain a token (expected after revocation)",
+    "without_operator_profile": "PASS 94 / FAIL 2 / ERROR 0 - both FAILs in Gate 05: (1) no direct assignment (removed by design Gate 07), (2) latest sign-in = 50105 (this gate's revocation proof)",
+    "gate12": "PASS: Entra membership removed, AWS membership removed, permission-set infrastructure preserved",
+    "reports": "checker-balerica_final_report-gate12.json, checker-balerica_final_report_noprofile-gate12.json (admin email redacted)"
+  },
+  "note": "Lab says authentication MAY still succeed; here Entra blocks it because Operators was Chewbacca's only app assignment path and 'assignment required' is on. Stronger than required: authN and authZ both removed."
+}

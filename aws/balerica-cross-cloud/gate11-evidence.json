@@ -1,0 +1,30 @@
+{
+  "gate": "11 - Negative test: deny non-Balerica resources",
+  "date": "2026-11-28 (UTC 2026-11-29)",
+  "caller": "AWSReservedSSO_BalericaBank-Operator_e2976a5988b7488b/chewbacca@pawkingdomai.com (same identity as Gate 10)",
+  "resources": {
+    "positive": "i-0ff582dcff2cb7c5b BALBANK-APP01 Project=BalericaBank (running)",
+    "negative": "i-06a05d2303c10777a NOT-BALERICA-TEST01 Project=OtherProject (stopped)"
+  },
+  "authorization_matrix": {
+    "BALBANK-APP01 stop --dry-run": "DryRunOperation (ALLOW)",
+    "CONTROL start --dry-run": "UnauthorizedOperation",
+    "CONTROL stop --dry-run": "UnauthorizedOperation",
+    "CONTROL reboot --dry-run": "UnauthorizedOperation",
+    "CONTROL terminate --dry-run": "UnauthorizedOperation",
+    "BALBANK-APP01 terminate --dry-run": "UnauthorizedOperation (action never granted)",
+    "CONTROL create-tags Project=BalericaBank --dry-run": "UnauthorizedOperation (no tag escape route)",
+    "BALBANK-APP01 delete-tags Project --dry-run": "UnauthorizedOperation",
+    "CONTROL start (REAL, optional Part 6)": "UnauthorizedOperation"
+  },
+  "control_unchanged": "stopped, Project=OtherProject",
+  "discovery": "DescribeInstances returns both instances (visibility != control)",
+  "balbank_health": "running, instance status ok, system status ok",
+  "master_checker": {
+    "args": "--user-upn chewbacca@pawkingdomai.com --operator-profile balerica-operator --entra-app-name 'AWS IAM Identity Center (successor to AWS Single Sign-On)'",
+    "result": "PASS 95 / FAIL 1 / ERROR 0 / MANUAL 9",
+    "expected_fail": "Gate 05 'Test user directly assigned' - direct assignment intentionally removed in Gate 07 step 18; access is via AWS_Balerica_Operators",
+    "note": "default --entra-app-name 'AWS IAM Identity Center' does not match this tenant's app display name (causes Gate 04 FAIL + 05/06 ERROR)",
+    "report": "checker-report-gate11.json (admin email redacted)"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "AwsProvisioningMethod": "SCIM (enabled by user in console; token never recorded)",
+  "EntraProvisioningJob": {
+    "Id": "aWSSingleSignon.737f0ed3028c497597481d8d50921545.21f47184-2a25-450a-be07-900e1f41befa",
+    "Scope": "Sync only assigned users and groups (Chewbacca, AWS_SCIM_Gate06_Test)",
+    "Interval": "PT40M",
+    "FirstAutomaticCycle": "2026-11-28T23:54:40Z-23:54:45Z Succeeded, steady state reached, imported 6, exported 2, 0 escrows, no quarantine"
+  },
+  "AttributeMappings": {
+    "userPrincipalName": "userName (matching key)",
+    "givenName": "name.givenName",
+    "surname": "name.familyName",
+    "displayName": "displayName",
+    "objectId": "externalId",
+    "mail": "emails[type eq work].value",
+    "Group": "displayName (matching key), objectId->externalId, members"
+  },
+  "EntraTestUser": {
+    "UPN": "scimtest@pawkingdomai.com",
+    "ObjectId": "02fe7ecd-206e-4480-a59d-cb09b4ae55e7",
+    "GivenName": "SCIM",
+    "Surname": "Test"
+  },
+  "EntraTestGroup": {
+    "Name": "AWS_SCIM_Gate06_Test",
+    "ObjectId": "39cf1616-ebe9-4c15-9a27-0686c273029b",
+    "Members": [
+      "scimtest (direct)"
+    ]
+  },
+  "ProvisionOnDemand": [
+    "2026-11-28T23:48:51Z create SCIM Test - success",
+    "2026-11-28T23:50:45Z create AWS_SCIM_Gate06_Test - success"
+  ],
+  "AwsScimUser": {
+    "UserName": "scimtest@pawkingdomai.com",
+    "UserId": "44a8a4e8-60e1-7033-87f6-1af5e12b821d",
+    "ExternalId": "02fe7ecd-206e-4480-a59d-cb09b4ae55e7"
+  },
+  "AwsScimGroup": {
+    "DisplayName": "AWS_SCIM_Gate06_Test",
+    "GroupId": "a4285478-1051-7034-67c7-c7be4e7b629f",
+    "ExternalId": "39cf1616-ebe9-4c15-9a27-0686c273029b",
+    "Members": [
+      "44a8a4e8-60e1-7033-87f6-1af5e12b821d"
+    ]
+  },
+  "ChewbaccaReconciliation": "Automatic cycle matched the manual Gate 05 user by userName: same UserId 949844d8-c0f1-7034-a882-8c3a870f073d, now ExternalId 3661ef8d-124e-46a4-a954-8e5645ebadae; no duplicate; email kept",
+  "ChewbaccaEntraChange": "givenName/surname set to Chewbacca/Balerica before provisioning (required by IAM Identity Center SCIM)",
+  "AccidentalDeletionPrevention": "Enabled (portal Properties, 2026-11-28 23:57); threshold 500 (Microsoft default); skip out-of-scope deletions Disabled; notification email not set"
+}

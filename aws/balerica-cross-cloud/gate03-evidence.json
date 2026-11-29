@@ -1,0 +1,24 @@
+{
+  "OrganizationId": "o-f78gibjue1",
+  "ManagementAccount": "461593447802",
+  "FeatureSet": "ALL",
+  "InstanceType": "Organization instance (console Settings; sso.amazonaws.com trusted access enabled)",
+  "InstanceArn": "arn:aws:sso:::instance/ssoins-7223e73cd6c754d8",
+  "IdentityCenterIdentityStoreId": "d-9066667d3b",
+  "ManagedAdDirectoryId_NOT_THE_SAME": "d-90666676c2",
+  "OwnerAccountId": "461593447802",
+  "Status": "ACTIVE",
+  "PrimaryRegion": "us-east-1",
+  "Regions": [
+    "us-east-1"
+  ],
+  "Encryption": "AWS_OWNED_KMS_KEY",
+  "PermissionSetsEnabled": true,
+  "AccessPortalUrl": "https://d-9066667d3b.awsapps.com/start",
+  "Created": "2026-11-28T22:52:57Z",
+  "UsersGroupsPermissionSets": "0 / 0 / 0",
+  "Gate02Recheck": "EC2AMAZ-7TQT077 in corp.balericabank.com, PartOfDomain True, SecureChannel True",
+  "IdentitySource": "Identity Center directory (Authentication: Password, Provisioning: Direct)",
+  "AccessPortalUrlDualStack": "https://ssoins-7223e73cd6c754d8.portal.us-east-1.app.aws",
+  "IssuerUrl": "https://identitycenter.amazonaws.com/ssoins-7223e73cd6c754d8"
+}

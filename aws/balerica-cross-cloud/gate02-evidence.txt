@@ -1,0 +1,13 @@
+Gate 02 verification (SSM Run Command f894d6a6-9f88-4019-8f36-9e8f00c33496, 2026-11-28)
+Instance i-0ff582dcff2cb7c5b (Name tag BALBANK-APP01), 10.30.10.151, balerica-private-a, no public IP
+Profile BalericaLegacyBankEC2Role, SSM Online, domain join association Success 22:25:35 UTC
+
+Windows hostname : EC2AMAZ-7TQT077   (AD computer account EC2AMAZ-7TQT077$)
+Domain           : corp.balericabank.com
+PartOfDomain     : True
+Secure channel   : True
+nltest DC        : IP-C613014D.corp.balericabank.com (10.30.10.57), flags PDC GC LDAP KDC WRITABLE DNS_DC
+LDAP SRV         : ip-c61302fc / ip-c613014d .corp.balericabank.com :389
+Kerberos SRV     : ip-c61302fc / ip-c613014d .corp.balericabank.com :88
+DNS servers      : 10.30.10.57, 10.30.20.130
+Ports            : 53/88/389/445 reachable on both DCs
