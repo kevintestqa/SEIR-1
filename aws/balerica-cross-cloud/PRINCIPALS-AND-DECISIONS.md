@@ -1,6 +1,6 @@
 # Balerica Bank Cross-Cloud IAM — Principals & Architecture Decisions
 
-SEIR-1 AWS Cross-Cloud lab, Gates 01–12 (complete). This file explains **who** (which principals) can do **what**, and **why** the environment was built the way it was. Resource IDs live in `README.md` and the `gateNN-evidence.*` files.
+SEIR-1 AWS Cross-Cloud lab, Gates 01–12 (complete). This file explains **who** (which principals) can do **what**, and **why** the environment was built the way it was. Resource IDs live in `LAB-NOTES.md` and the `gateNN-evidence.*` files.
 
 ---
 

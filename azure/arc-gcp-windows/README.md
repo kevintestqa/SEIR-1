@@ -56,7 +56,42 @@ GCP VM `seir-crosscloud-01` and its boot disk were deleted. Its full config is s
 Still in place: firewall rule `seir-allow-rdp`, Arc resource in `SEIR-ARC-RG` (stale), Entra device (stale),
 Chewbacca, group `SEIR_ARC_Users`.
 
-### Rebuild
+### Rebuild from code (Terraform)
+
+`terraform/` recreates Gates 1-7 end to end (google ~> 7, azurerm ~> 4, azuread ~> 3).
+
+| File | What it manages |
+|---|---|
+| `gcp.tf` | Gate 1: Windows Server 2025 VM (same shape as `gcp-vm-config/`) and the `seir-allow-rdp` /32 firewall rule |
+| `azure.tf` | Gate 2: `SEIR-ARC-RG`, a short-lived onboarding service principal (Azure Connected Machine Onboarding on the RG only). Stage 2: `AADLoginForWindows` (Gate 3) and the group's `Virtual Machine User Login` (Gates 5-7) |
+| `entra.tf` | Gate 6: `SEIR_ARC_Users` and its direct members (users themselves stay manual, Gate 4) |
+| `templates/arc-onboard.ps1.tftpl` | GCP startup script: installs the Connected Machine agent and runs `azcmagent connect` on first boot; no-op once Connected |
+
+**Two stages**, because the Arc machine only exists after the agent connects:
+
+```sh
+cd terraform
+cp terraform.tfvars.example terraform.tfvars        # fill in project, IP, subscription, tenant
+
+../scripts/cleanup-stale.sh                         # delete the stale Arc machine + Entra device (asks first)
+cp imports.tf.example imports.tf                    # adopt RG, firewall, group, membership (fill in IDs)
+terraform apply && rm imports.tf                    # stage 1: VM boots and onboards itself (~10 min)
+
+az connectedmachine list -g SEIR-ARC-RG -o table    # wait for Connected
+# set enable_arc_config = true in terraform.tfvars
+terraform apply                                     # stage 2: Entra join + group login role
+```
+
+Then run `terraform output reset_password_command` in your own terminal, update `/etc/hosts` with `terraform output hosts_entry`, and connect with `seir-crosscloud-01-entra.rdp`.
+
+- **Gate 7 (revoke):** set `grant_group_login = false` and apply; only the group's role assignment is removed.
+- **Secret handling:** the onboarding secret is passed to the VM in GCP metadata, so it expires after `onboarding_secret_hours` (default 24). To rebuild the VM later: `terraform apply -replace=time_offset.onboarding_secret`.
+- **Not managed:** the Windows password, Entra users and their passwords, and `/etc/hosts`.
+- **Run as the subscription Owner** in az: `dev@` is only Contributor and cannot create role assignments.
+- Tested 2026-12-12 with `terraform plan` against the live accounts: 4 import, 6 add, 1 change (firewall description), 0 destroy. Not applied.
+- **Teardown:** `terraform destroy`, then delete the Entra device for the VM (Entra admin center > Devices).
+
+### Rebuild by hand (original steps)
 1. Gate 1: recreate the VM (same as the original):
    ```sh
    gcloud compute instances create seir-crosscloud-01 --zone=us-central1-a --machine-type=e2-standard-2 \

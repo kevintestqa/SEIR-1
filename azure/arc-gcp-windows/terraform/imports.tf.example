@@ -1,0 +1,23 @@
+# Adopt the pieces that survived the 2026-11-21 teardown instead of recreating them.
+# cp imports.tf.example imports.tf && terraform plan && terraform apply && rm imports.tf
+# Delete the stale Arc machine and Entra device first: ../scripts/cleanup-stale.sh
+
+import {
+  to = azurerm_resource_group.arc
+  id = "/subscriptions/<azure-subscription-id>/resourceGroups/SEIR-ARC-RG"
+}
+
+import {
+  to = google_compute_firewall.rdp
+  id = "projects/<gcp-project-id>/global/firewalls/seir-allow-rdp"
+}
+
+import {
+  to = azuread_group.arc_login
+  id = "/groups/<SEIR_ARC_Users-object-id>"
+}
+
+import {
+  to = azuread_group_member.arc_login["chewbacca@<your-domain>"]
+  id = "<SEIR_ARC_Users-object-id>/member/<chewbacca-object-id>"
+}
