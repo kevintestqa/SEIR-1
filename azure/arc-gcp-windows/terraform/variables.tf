@@ -88,3 +88,39 @@ variable "grant_group_login" {
   type        = bool
   default     = true
 }
+
+#
+# Terraform-managed users (HW / BAM 1)
+#
+variable "entra_domain" {
+  description = "Verified domain for new user UPNs."
+  type        = string
+  default     = "pawkingdomai.com"
+}
+
+variable "managed_users" {
+  description = "Users Terraform creates in Entra and adds to the Arc login group, keyed by UPN prefix."
+  type = map(object({
+    given_name = string
+    surname    = string
+    job_title  = optional(string)
+  }))
+  default = {}
+}
+
+variable "mfa_policy_state" {
+  description = "Conditional Access state: enabled, disabled, or enabledForReportingButNotEnforced."
+  type        = string
+  default     = "enabled"
+
+  validation {
+    condition     = contains(["enabled", "disabled", "enabledForReportingButNotEnforced"], var.mfa_policy_state)
+    error_message = "Must be enabled, disabled, or enabledForReportingButNotEnforced."
+  }
+}
+
+variable "break_glass_user_object_ids" {
+  description = "Emergency-access accounts excluded from the admin MFA policy. Keep these few and monitored."
+  type        = list(string)
+  default     = []
+}

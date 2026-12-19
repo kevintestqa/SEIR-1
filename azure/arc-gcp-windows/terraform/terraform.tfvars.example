@@ -10,3 +10,12 @@ enable_arc_config = false
 
 # Gate 7 (revocation): set false to remove the group's VM login role.
 grant_group_login = true
+
+# Users Terraform creates in Entra and adds to the Arc login group (HW / BAM 1)
+managed_users = {
+  link = {
+    given_name = "Link"
+    surname    = "Hyrule"
+    job_title  = "Arc Server Operator"
+  }
+}

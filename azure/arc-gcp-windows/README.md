@@ -51,6 +51,27 @@ While the VM is stopped, Arc shows it as Disconnected; the agent reconnects on s
   membership, device, Arc and extension all unchanged; new Entra sign-in refused. Currently NO ONE has a VM login role.
   To restore access: assign `Virtual Machine User Login` to group `c01c7c4b-f0b2-4797-86e6-40b5e75e070b` at the Arc machine scope.
 
+## Homework 2026-12-19: SSO user + MFA + cross-cloud login (BAM 1-3)
+
+| Item | Where | Result |
+|---|---|---|
+| New user **Link** (`link@pawkingdomai.com`), created entirely by Terraform (BAM 1) | `terraform/users.tf` (`managed_users` map, random first-sign-in password, forced change) | Member of `SEIR_ARC_Users` |
+| MFA enforced for Arc server users | `terraform/mfa.tf`: CA policy *SEIR - Require MFA for Arc server users* | Enabled |
+| MFA for admin roles (replaces Security Defaults) | `terraform/mfa.tf`: CA policy *SEIR - Require MFA for admin roles* | Enabled |
+| Login to a server in another cloud | Entra RDP to the GCP VM via Arc | Link signed in; Authenticator prompt on the RDP sign-in after a session revoke |
+| AI agent permission design (BAM 2) | [`AGENT-PERMISSIONS.md`](AGENT-PERMISSIONS.md) | Observer / Operator / Provisioner |
+| BAM 2 in Terraform (BAM 3) | `terraform/agents.tf` | 3 SPs, no credentials, scoped roles + AU |
+
+Evidence (Entra sign-in logs, Link):
+- 17:05:45Z, Windows App → Microsoft Remote Desktop: `authenticationRequirement = multiFactorAuthentication`, CA `success`
+  (MFA satisfied by claim from the Authenticator registration minutes earlier).
+- 17:15:36Z: `revokeSignInSessions` for Link. 17:19:15Z: cached token rejected, error `50173` (grant revoked).
+- After the revoke: fresh RDP sign-in with an Authenticator prompt.
+
+Prerequisite done by hand: **Security Defaults disabled** (Entra ID > Overview > Properties) — Conditional
+Access policies cannot be created while it is on. Read Link's first password in your own terminal with
+`terraform output -json managed_user_initial_passwords` (sensitive; forced change at first sign-in).
+
 ## Teardown (2026-11-21)
 GCP VM `seir-crosscloud-01` and its boot disk were deleted. Its full config is saved in `gcp-vm-config/`.
 Still in place: firewall rule `seir-allow-rdp`, Arc resource in `SEIR-ARC-RG` (stale), Entra device (stale),
@@ -86,9 +107,11 @@ Then run `terraform output reset_password_command` in your own terminal, update 
 
 - **Gate 7 (revoke):** set `grant_group_login = false` and apply; only the group's role assignment is removed.
 - **Secret handling:** the onboarding secret is passed to the VM in GCP metadata, so it expires after `onboarding_secret_hours` (default 24). To rebuild the VM later: `terraform apply -replace=time_offset.onboarding_secret`.
-- **Not managed:** the Windows password, Entra users and their passwords, and `/etc/hosts`.
+- **Not managed:** the Windows password, hand-made Entra users (Chewbacca), Security Defaults, and `/etc/hosts`.
+- **Connect with the `.rdp` file itself**, not a saved PC tile in Windows App: the tile does not keep `enablerdsaadauth` and fails with error `0x3107` ("disable Network Level Authentication").
 - **Run as the subscription Owner** in az: `dev@` is only Contributor and cannot create role assignments.
-- Tested 2026-12-12 with `terraform plan` against the live accounts: 4 import, 6 add, 1 change (firewall description), 0 destroy. Not applied.
+- Tested 2026-12-12 with `terraform plan` against the live accounts: 4 import, 6 add, 1 change (firewall description), 0 destroy.
+- **Applied 2026-12-19** (VM rebuilt, Arc Connected after ~6.5 min, stage 2 applied).
 - **Teardown:** `terraform destroy`, then delete the Entra device for the VM (Entra admin center > Devices).
 
 ### Rebuild by hand (original steps)
