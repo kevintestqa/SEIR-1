@@ -48,6 +48,59 @@ data "aws_iam_policy_document" "operator" {
       values   = [var.tag_environment]
     }
   }
+
+  # Session Manager shell on tagged instances only (2026-12-19 HW: Link's cross-cloud login).
+  # The session runs as ssm-user, a local Administrator on Windows by default.
+  statement {
+    sid       = "StartSessionOnBalericaBankInstances"
+    actions   = ["ssm:StartSession"]
+    resources = ["arn:${data.aws_partition.current.partition}:ec2:${var.aws_region}:${data.aws_caller_identity.current.account_id}:instance/*"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "ssm:resourceTag/Project"
+      values   = [var.tag_project]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "ssm:resourceTag/Environment"
+      values   = [var.tag_environment]
+    }
+  }
+
+  # Documents carry no Balerica tags, so they need their own statement.
+  statement {
+    sid     = "StartSessionDocuments"
+    actions = ["ssm:StartSession"]
+    resources = [
+      "arn:${data.aws_partition.current.partition}:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:document/SSM-SessionManagerRunShell",
+      "arn:${data.aws_partition.current.partition}:ssm:${var.aws_region}::document/AWS-StartInteractiveCommand",
+    ]
+  }
+
+  # An operator can only end or resume their own sessions.
+  statement {
+    sid       = "ManageOwnSessions"
+    actions   = ["ssm:TerminateSession", "ssm:ResumeSession"]
+    resources = ["arn:${data.aws_partition.current.partition}:ssm:*:*:session/*"]
+
+    condition {
+      test     = "StringLike"
+      variable = "ssm:resourceTag/aws:ssmmessages:session-id"
+      values   = ["$${aws:userid}"]
+    }
+  }
+
+  statement {
+    sid = "SessionManagerConsole"
+    actions = [
+      "ssm:DescribeSessions",
+      "ssm:GetConnectionStatus",
+      "ssm:DescribeInstanceInformation",
+      "ssm:DescribeInstanceProperties",
+    ]
+    resources = ["*"]
+  }
 }
 
 resource "aws_ssoadmin_permission_set" "operator" {

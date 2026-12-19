@@ -33,3 +33,26 @@ resource "azuread_group_member" "managed" {
   group_object_id  = azuread_group.arc_login.object_id
   member_object_id = azuread_user.managed[each.key].object_id
 }
+
+# Other existing groups (e.g. the AWS SSO groups from the Balerica lab), looked up by name.
+locals {
+  managed_user_extra_groups = merge([
+    for user, cfg in var.managed_users : {
+      for group in cfg.extra_groups : "${user}/${group}" => { user = user, group = group }
+    }
+  ]...)
+}
+
+data "azuread_group" "extra" {
+  for_each = toset([for m in local.managed_user_extra_groups : m.group])
+
+  display_name     = each.value
+  security_enabled = true
+}
+
+resource "azuread_group_member" "managed_extra" {
+  for_each = local.managed_user_extra_groups
+
+  group_object_id  = data.azuread_group.extra[each.value.group].object_id
+  member_object_id = azuread_user.managed[each.value.user].object_id
+}

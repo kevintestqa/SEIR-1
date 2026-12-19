@@ -59,6 +59,7 @@ While the VM is stopped, Arc shows it as Disconnected; the agent reconnects on s
 | MFA enforced for Arc server users | `terraform/mfa.tf`: CA policy *SEIR - Require MFA for Arc server users* | Enabled |
 | MFA for admin roles (replaces Security Defaults) | `terraform/mfa.tf`: CA policy *SEIR - Require MFA for admin roles* | Enabled |
 | Login to a server in another cloud | Entra RDP to the GCP VM via Arc | Link signed in; Authenticator prompt on the RDP sign-in after a session revoke |
+| **Bonus:** login to a server in a second cloud (AWS) | `users.tf` `extra_groups = ["AWS_Balerica_Operators"]` → SCIM → IAM Identity Center; Session Manager added to the Operator permission set (`aws/balerica-cross-cloud`, D22) | Authenticator prompt on AWS sign-in; shell on BALBANK-APP01 as `ssm-user` |
 | AI agent permission design (BAM 2) | [`AGENT-PERMISSIONS.md`](AGENT-PERMISSIONS.md) | Observer / Operator / Provisioner |
 | BAM 2 in Terraform (BAM 3) | `terraform/agents.tf` | 3 SPs, no credentials, scoped roles + AU |
 
@@ -67,6 +68,9 @@ Evidence (Entra sign-in logs, Link):
   (MFA satisfied by claim from the Authenticator registration minutes earlier).
 - 17:15:36Z: `revokeSignInSessions` for Link. 17:19:15Z: cached token rejected, error `50173` (grant revoked).
 - After the revoke: fresh RDP sign-in with an Authenticator prompt.
+- 17:49:37Z, AWS: SSM session `link@pawkingdomai.com-6axsc26o9t5fkay9qx5eh66t38` on `i-0ff582dcff2cb7c5b`, owner
+  `assumed-role/AWSReservedSSO_BalericaBank-Operator_…/link@pawkingdomai.com`; `whoami` = `ec2amaz-7tqt077\ssm-user`.
+- Gotcha: the AWS console opened in Ohio (us-east-2); the Balerica estate is in N. Virginia (us-east-1).
 
 Prerequisite done by hand: **Security Defaults disabled** (Entra ID > Overview > Properties) — Conditional
 Access policies cannot be created while it is on. Read Link's first password in your own terminal with

@@ -17,5 +17,7 @@ managed_users = {
     given_name = "Link"
     surname    = "Hyrule"
     job_title  = "Arc Server Operator"
+    # AWS SSO via the Balerica lab's Entra enterprise app
+    extra_groups = ["AWS_Balerica_Operators"]
   }
 }

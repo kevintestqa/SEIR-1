@@ -104,6 +104,8 @@ variable "managed_users" {
     given_name = string
     surname    = string
     job_title  = optional(string)
+    # Existing Entra groups to join, by display name (e.g. AWS_Balerica_Operators for AWS SSO).
+    extra_groups = optional(list(string), [])
   }))
   default = {}
 }
