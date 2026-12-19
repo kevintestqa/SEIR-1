@@ -60,6 +60,7 @@ While the VM is stopped, Arc shows it as Disconnected; the agent reconnects on s
 | MFA for admin roles (replaces Security Defaults) | `terraform/mfa.tf`: CA policy *SEIR - Require MFA for admin roles* | Enabled |
 | Login to a server in another cloud | Entra RDP to the GCP VM via Arc | Link signed in; Authenticator prompt on the RDP sign-in after a session revoke |
 | **Bonus:** login to a server in a second cloud (AWS) | `users.tf` `extra_groups = ["AWS_Balerica_Operators"]` → SCIM → IAM Identity Center; Session Manager added to the Operator permission set (`aws/balerica-cross-cloud`, D22) | Authenticator prompt on AWS sign-in; shell on BALBANK-APP01 as `ssm-user` |
+| Full evidence (Entra, GCP server log, CloudTrail, IAM simulation) | [`EVIDENCE.md`](EVIDENCE.md) | |
 | AI agent permission design (BAM 2) | [`AGENT-PERMISSIONS.md`](AGENT-PERMISSIONS.md) | Observer / Operator / Provisioner |
 | BAM 2 in Terraform (BAM 3) | `terraform/agents.tf` | 3 SPs, no credentials, scoped roles + AU |
 
