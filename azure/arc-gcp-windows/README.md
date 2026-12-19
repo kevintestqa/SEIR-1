@@ -63,11 +63,13 @@ While the VM is stopped, Arc shows it as Disconnected; the agent reconnects on s
 | AI agent permission design (BAM 2) | [`AGENT-PERMISSIONS.md`](AGENT-PERMISSIONS.md) | Observer / Operator / Provisioner |
 | BAM 2 in Terraform (BAM 3) | `terraform/agents.tf` | 3 SPs, no credentials, scoped roles + AU |
 
-Evidence (Entra sign-in logs, Link):
-- 17:05:45Z, Windows App → Microsoft Remote Desktop: `authenticationRequirement = multiFactorAuthentication`, CA `success`
-  (MFA satisfied by claim from the Authenticator registration minutes earlier).
+Evidence (Entra sign-in logs, Link; every sign-in after setup has `authenticationRequirement = multiFactorAuthentication`):
+- 17:03:30Z, My Signins: forced password change + "MFA completed in Azure AD" (Authenticator registration).
+- 17:05:41Z, Windows App → Microsoft Remote Desktop: **"MFA completed in Azure AD"** (MFA on the RDP sign-in itself;
+  error 50206 is the one-time "allow remote desktop connection" device consent). 17:05:45Z: connected, CA `success`.
 - 17:15:36Z: `revokeSignInSessions` for Link. 17:19:15Z: cached token rejected, error `50173` (grant revoked).
-- After the revoke: fresh RDP sign-in with an Authenticator prompt.
+- 17:19:39Z, RDP again: success, MFA requirement satisfied by claim.
+- 17:47:11Z, AWS IAM Identity Center (SAML, browser): success, MFA required, CA `success`.
 - 17:49:37Z, AWS: SSM session `link@pawkingdomai.com-6axsc26o9t5fkay9qx5eh66t38` on `i-0ff582dcff2cb7c5b`, owner
   `assumed-role/AWSReservedSSO_BalericaBank-Operator_…/link@pawkingdomai.com`; `whoami` = `ec2amaz-7tqt077\ssm-user`.
 - Gotcha: the AWS console opened in Ohio (us-east-2); the Balerica estate is in N. Virginia (us-east-1).
