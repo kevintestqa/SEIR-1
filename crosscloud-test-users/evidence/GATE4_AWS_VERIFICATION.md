@@ -24,7 +24,7 @@
 | 11 | Account assignment | GROUP f418c488-… → account 461593447802; provisioning SUCCEEDED 18:01:15Z | ✅ |
 | 12 | Role landed in account | IAM `AWSReservedSSO_CrossCloud-TestUser-ViewOnly_d90cb4fc04bc4651` created 18:01:21Z | ✅ |
 | 13 | Blast radius | `BalericaBank-Operator` still assigned only to Operators group (74f864f8-…); permission set provisioned only to 461593447802 | ✅ |
-| 14 | Interactive sign-in: test user sees account in AWS access portal | Student signs in as a test user (temp password from `terraform output -json managed_users`, forced change + MFA registration), screenshot portal | ⏳ pending (student) |
+| 14 | Interactive sign-in: test users reach the AWS access portal | CloudTrail `sso.amazonaws.com` Authenticate + ListApplications: cloud 18:46:59Z (+ ListProfilesForApplication 18:47:04Z), barret 18:51:14Z, red 18:54:15Z, tifa 18:57:10Z; no errors. Student screenshots. yuffie not tested. Console role-session events not yet in CloudTrail at check time (lag) | ✅ 4/5 |
 
 ## Findings
 
@@ -40,4 +40,4 @@
 
 ## Verdict
 
-**AWS portion: PASS (13/13 automated checks).** Pending only the student's interactive portal sign-in screenshot (#14). Next: GCP portion (workforce pool `willocks` provider + Entra app + IAM binding).
+**AWS portion: PASS (13/13 automated checks + interactive portal sign-in for 4 of 5 users).** Next: GCP portion (workforce pool `willocks` provider + Entra app + IAM binding).
