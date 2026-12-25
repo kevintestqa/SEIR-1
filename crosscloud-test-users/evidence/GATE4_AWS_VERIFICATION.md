@@ -24,7 +24,7 @@
 | 11 | Account assignment | GROUP f418c488-… → account 461593447802; provisioning SUCCEEDED 18:01:15Z | ✅ |
 | 12 | Role landed in account | IAM `AWSReservedSSO_CrossCloud-TestUser-ViewOnly_d90cb4fc04bc4651` created 18:01:21Z | ✅ |
 | 13 | Blast radius | `BalericaBank-Operator` still assigned only to Operators group (74f864f8-…); permission set provisioned only to 461593447802 | ✅ |
-| 14 | Interactive sign-in: test users reach the AWS access portal | CloudTrail `sso.amazonaws.com` Authenticate + ListApplications: cloud 18:46:59Z (+ ListProfilesForApplication 18:47:04Z), barret 18:51:14Z, red 18:54:15Z, tifa 18:57:10Z; no errors. Student screenshots. yuffie not tested. Console role-session events not yet in CloudTrail at check time (lag) | ✅ 4/5 |
+| 14 | Interactive sign-in: all 5 test users reach the AWS access portal | Entra sign-in log (app "AWS IAM Identity Center"), per user: **50055** password expired (forced change) → **50140** "stay signed in" prompt → **0** success. Success: cloud 18:46:57Z, barret 18:51:12Z, red 18:54:14Z, tifa 18:57:09Z, yuffie 18:59:26Z. Matching CloudTrail `sso.amazonaws.com` Authenticate + ListApplications for each (yuffie 18:59:28Z). Entra lastPasswordChangeDateTime set for all 5 (18:46–18:59Z). Barret had one 50126 (wrong password) at 18:49:20Z before succeeding. | ✅ 5/5 |
 
 ## Findings
 
@@ -40,4 +40,4 @@
 
 ## Verdict
 
-**AWS portion: PASS (13/13 automated checks + interactive portal sign-in for 4 of 5 users).** Next: GCP portion (workforce pool `willocks` provider + Entra app + IAM binding).
+**AWS portion: PASS (13/13 automated checks + interactive portal sign-in for 5 of 5 users).** Next: GCP portion (workforce pool `willocks` provider + Entra app + IAM binding).
