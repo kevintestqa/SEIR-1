@@ -126,3 +126,9 @@ variable "break_glass_user_object_ids" {
   type        = list(string)
   default     = []
 }
+
+variable "lab_paused" {
+  description = "true = stop the GCP VM to save money (the public IP changes on resume). Set by ../../../lab-power.sh."
+  type        = bool
+  default     = false
+}

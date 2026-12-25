@@ -25,6 +25,9 @@ resource "google_compute_instance" "vm" {
   zone         = var.gcp_zone
   tags         = ["seir-rdp"]
 
+  # Stopped while lab_paused; the disk, Entra join and Arc registration survive.
+  desired_status = var.lab_paused ? "TERMINATED" : "RUNNING"
+
   boot_disk {
     initialize_params {
       image = "windows-cloud/windows-2025"

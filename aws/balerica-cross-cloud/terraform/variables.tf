@@ -127,3 +127,9 @@ variable "operator_member_object_ids" {
   type        = list(string)
   default     = []
 }
+
+variable "lab_paused" {
+  description = "true = stop BALBANK-APP01 and remove the VPC endpoints to save money. Managed AD keeps running (it cannot be stopped). Set by ../../../lab-power.sh."
+  type        = bool
+  default     = false
+}

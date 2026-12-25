@@ -72,8 +72,9 @@ resource "aws_security_group" "app" {
 
 # ssm/ssmmessages/ec2messages = Session Manager + Fleet Manager RDP.
 # ds = lets the SSM domain-join document call Directory Service privately.
+# Removed while lab_paused (~$29/mo); recreated before APP01 starts on resume.
 resource "aws_vpc_endpoint" "interface" {
-  for_each = toset(["ssm", "ssmmessages", "ec2messages", "ds"])
+  for_each = var.lab_paused ? toset([]) : toset(["ssm", "ssmmessages", "ec2messages", "ds"])
 
   vpc_id              = aws_vpc.balerica.id
   service_name        = "com.amazonaws.${var.aws_region}.${each.key}"

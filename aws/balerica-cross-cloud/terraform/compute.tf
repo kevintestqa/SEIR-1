@@ -63,6 +63,15 @@ resource "aws_instance" "app" {
   }
 }
 
+# Stopped while lab_paused; the disk, domain join and SSM registration survive.
+resource "aws_ec2_instance_state" "app" {
+  instance_id = aws_instance.app.id
+  state       = var.lab_paused ? "stopped" : "running"
+
+  # On resume the SSM agent needs the endpoints when it boots.
+  depends_on = [aws_vpc_endpoint.interface]
+}
+
 # Seamless domain join through SSM (DNS IPs are looked up via the ds endpoint).
 resource "aws_ssm_association" "domain_join" {
   name = "AWS-JoinDirectoryServiceDomain"

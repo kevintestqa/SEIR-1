@@ -19,6 +19,19 @@ resource "azuread_group" "arc_login" {
   }
 }
 
+resource "azuread_group" "arc_login" {
+  display_name     = var.arc_login_group_name
+  description      = "Users authorized for standard login to SEIR Azure Arc servers"
+  security_enabled = true
+  mail_enabled     = false
+
+  # AU membership is managed by azuread_administrative_unit_member in agents.tf.
+  lifecycle {
+    ignore_changes = [administrative_unit_ids]
+  }
+}
+
+
 resource "azuread_group_member" "arc_login" {
   for_each = data.azuread_user.members
 
