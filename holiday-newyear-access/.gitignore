@@ -1,0 +1,18 @@
+# Terraform working dir: downloaded providers/modules (re-created by init)
+.terraform/
+# State files hold every resource attribute - including the random_password
+# results (the test users' temp passwords). Never commit.
+*.tfstate
+*.tfstate.*
+# Real variable values (tenant id, user list). Share a *.tfvars.example instead.
+terraform.tfvars
+# Saved plans embed sensitive values in plain form too.
+*.tfplan
+crash.log
+.terraform.lock.hcl.bak
+# Per-check logs written by qos/precheck.sh
+qos/out/
+# SSH config/keys that `az ssh config` can write (Entra certs are short-lived but still private)
+*.pem
+*-sshcert.pub
+az-ssh-config
