@@ -20,10 +20,23 @@
 | 8 | Existing CA policies untouched | "SEIR - Require MFA for Arc server users" (2026-12-19) and "…admin roles" (2026-12-19) unchanged | ✅ |
 | 9 | Network exposure | NSG `new-year-security-group` on NIC; only rule allow-ssh TCP 22 from 107.140.98.215; `nc -z 20.42.99.94 22` from the Mac succeeded | ✅ |
 
-## Sign-in (pending: student test)
+## Sign-in (student test, verified by Claude)
 
 | # | Check | Evidence | Result |
 |---|---|---|---|
-| 10 | First sign-in: password change + MFA registration | _pending_ | ⏳ |
-| 11 | MFA satisfied on sign-in (Entra sign-in log) | _pending_ | ⏳ |
-| 12 | `az ssh vm` lands in a shell as the Entra user | _pending_ | ⏳ |
+| 10 | First sign-in: temp password changed + Authenticator registered | Student completed password change and "More information required" → Microsoft Authenticator registration (screenshots) | ✅ |
+| 11 | MFA required and satisfied | Entra sign-in log 02:08:52Z, Microsoft Azure CLI → Azure Resource Manager, interactive, errorCode 0, **"MFA requirement satisfied by claim in the token"**; portal Conditional Access tab shows *New Year Conditional Access Policy* (student screenshots). Also 02:17:45Z Azure Portal, same detail | ✅ |
+| 12 | SSH into the VM as the Entra user | `az ssh vm --ip 20.42.99.94` from 107.140.98.215. VM journal 02:24:33Z: `pam_aad: Login granted for newyear@pawkingdomai.com as a non-admin`; `aaduseradd: new user … home=/home/newyear`; `sshd: Accepted publickey … RSA-CERT … ID b6a1da17-…@737f0ed3-…` (Entra-issued short-lived cert); `last`: newyear@pawkingdomai.com pts/0 still logged in | ✅ |
+| 13 | Least privilege on the VM | `pam_aad` "as a non-admin" (User Login, not Administrator Login → no sudo); uid 14391028 only in its own group | ✅ |
+
+## Findings
+
+| # | Severity | Finding |
+|---|---|---|
+| F1 | info | `az ssh vm -g … -n …` fails with AuthorizationFailed on `Microsoft.Network/networkInterfaces/read`: *Virtual Machine User Login* covers only the VM, so the CLI cannot look up the NIC/IP. Worked around with `az ssh vm --ip`. Optional: Reader on the RG for name-based connect. |
+| F2 | info | Claude's CLI token lacks Policy.Read.All, so `appliedConditionalAccessPolicies` is empty via Graph; CA result evidence = portal screenshots. |
+| F3 | info | Portal sign-in logs returned 401 while the browser was signed in as New Year (no directory role); viewed as Global Admin instead. Use separate browser profiles for admin vs test user. |
+| F4 | info | "Azure Linux VM Sign-In" row not yet in the sign-in log at verification time (log latency); VM-side journal is the primary proof for #12. |
+| F5 | cost | D2as_v4 + Standard public IP ≈ $0.10/hr; destroy after the demo (14 resources). CA needs the P2 trial (converts to paid 2027-01-06). |
+
+**Homework verdict: ✅ COMPLETE**: holiday-named Entra user **New Year** with enforced MFA has Entra-authenticated, non-admin SSH access to holiday-named Azure VM **new-year-vm**, which is registered in Entra ID as a managed-identity service principal.
